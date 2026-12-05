@@ -1,4 +1,9 @@
 # Frontend Mentor - Browser extensions manager UI solution
+![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
+![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white)
+![ESLint](https://img.shields.io/badge/ESLint-%234B3263.svg?style=for-the-badge&logo=eslint&logoColor=white)
+![Frontend Mentor](https://img.shields.io/badge/Frontend_Mentor-%233F54A3.svg?style=for-the-badge&logo=frontendmentor&logoColor=white)
 
 This is a solution to the [Browser extensions manager UI challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/browser-extension-manager-ui-yNZnOfsMAp). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
@@ -178,7 +183,7 @@ const headingId = useId();
 
 ### AI Collaboration
 
-**Tool:** [opencode](https://opencode.ai) (Claude) as a paired mentor.
+**Tool:** [opencode](https://opencode.ai) (MiMo-V2.6-Flash Free) as a paired mentor.
 
 **How I used it:**
 
