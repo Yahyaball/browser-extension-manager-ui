@@ -1,24 +1,26 @@
-# Frontend Mentor - Browser extensions manager UI
+# Frontend Mentor - Browser extensions manager UI solution
 
-![Design preview for the Browser extensions manager UI coding challenge](./preview.jpg)
+This is a solution to the [Browser extensions manager UI challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/browser-extension-manager-ui-yNZnOfsMAp). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for checking out this front-end coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshots](#screenshots)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [What I learned](#what-i-learned)
+  - [Continued development](#continued-development)
+  - [Useful resources](#useful-resources)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Overview
 
-**To do this challenge, you need a basic understanding of HTML, CSS and JavaScript.**
+### The challenge
 
-## The challenge
-
-Your challenge is to build out this browser extension manager UI and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-We provide the data for the extensions in a local `data.json` file. So you can use that to add the data dynamically if you choose.
-
-Your users should be able to: 
+Users should be able to:
 
 - Toggle extensions between active and inactive states
 - Filter active and inactive extensions
@@ -27,87 +29,177 @@ Your users should be able to:
 - View the optimal layout for the interface depending on their device's screen size
 - See hover and focus states for all interactive elements on the page
 
-### Want some support on the challenge? 
+### Screenshots
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+| Device | Viewport | Screenshot |
+| --- | --- | --- |
+| Mobile | 375px | ![Mobile screenshot](./screenshots/mobile.png) |
+| Tablet | 768px | ![Tablet screenshot](./screenshots/tablet.png) |
+| Desktop | 1440px | ![Desktop screenshot](./screenshots/desktop.png) |
 
-## Where to find everything
+### Links
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+- Solution URL: [Add solution URL here](https://your-solution-url.com)
+- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+## My process
 
-If you would like the Figma design file to gain experience using professional tools and build more accurate projects faster, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+### Built with
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized.
+- Semantic HTML5 markup
+- CSS custom properties via Tailwind CSS 4 `@theme`
+- Flexbox and CSS Grid
+- Mobile-first workflow
+- [React 19](https://react.dev/) - JS library
+- [TypeScript](https://www.typescriptlang.org/) - Type safety
+- [Vite 8](https://vite.dev/) - Build tool
+- [vite-plugin-svgr](https://github.com/popeindustries/vite-plugin-svgr) - SVGs as React components
+- [@formkit/auto-animate](https://auto-animate.formkit.com/) - List and toggle animation
+- [ESLint](https://eslint.org/) - Linting (`react-hooks`, `react-refresh`, `typescript-eslint`)
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+### What I learned
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+#### 1. Derive state, don't duplicate it
 
-## Using AI coding assistants
+The filter list is not state — it's a *calculation* over two pieces of state that already exist. `useMemo` caches it and names its dependencies:
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+```tsx
+const visible = useMemo(() => {
+  if (filter === "all") return extensions;
+  return extensions.filter((e) => (filter === "active" ? e.isActive : !e.isActive));
+}, [extensions, filter]);
+```
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+Both dependencies matter: without `extensions`, toggling a card would leave a stale list behind.
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+#### 2. Update immutably so React notices
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+Toggling one item replaces the array *and* the object:
 
-## Building your project
+```tsx
+setExtensions((prev) =>
+  prev.map((e) => (e.name === name ? { ...e, isActive: !e.isActive } : e)),
+);
+```
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+Mutating in place is silent — React compares references, and `.map` + spread always produces new ones.
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+#### 3. Context should fail loudly
 
-## Deploying your project
+My first version had a stub default (`setTheme: () => {}`), which made a missing `<ThemeProvider>` fail silently. Typing it as `null` and throwing in the hook turns a confusing no-op into an immediate, obvious error:
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+```ts
+export const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+export const useTheme = () => {
+  const ctx = useContext(ThemeContext);
+  if (ctx === null) throw new Error("useTheme must be used within <ThemeProvider>");
+  return ctx;
+};
+```
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+#### 4. Read external state at initialization, not in an effect
 
-## Create a custom `README.md`
+`react-hooks/set-state-in-effect` flagged `setTheme(...)` inside `useEffect`. The fix was moving the *read* into a lazy initializer and leaving the effect to do its actual job — syncing state **outward**:
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+```tsx
+const [theme, setTheme] = useState<Theme>(() => {
+  const stored = localStorage.getItem("theme");
+  if (stored === "light" || stored === "dark") return stored;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+});
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+useEffect(() => {
+  localStorage.setItem("theme", theme);
+  // apply class to <html> …
+}, [theme]);
+```
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+The rule is about **direction**: `state → effect → external system` is fine; `external system → effect → setState` is what gets flagged.
 
-## Submitting your solution
+#### 5. `verbatimModuleSyntax` means types need `import type`
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+With that flag on, an import is copied verbatim into the output. Types don't exist at runtime, so this fails at runtime even though it compiles:
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+```ts
+import { SvgComponent } from "../types";       // ❌ ships a real import of a erased name
+import type { SvgComponent } from "../types";  // ✅ erased at compile time
+```
 
-## Sharing your solution
+#### 6. Class-based dark mode in Tailwind 4
 
-There are multiple places you can share your solution:
+Tailwind's `dark:` variant watches the OS, not your class. One line redefines it:
 
-1. Share your solution page in the **#finished-projects** channel of our [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+```css
+@custom-variant dark (&:where(.dark, .dark *));
+```
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+#### 7. Browser style batching defeated my "no transition" guard
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+Arming, swapping, and disarming inside one task meant the browser never observed the armed state. Forcing a flush with a layout read fixed it:
 
-## Got feedback for us?
+```ts
+root.classList.add("no-transition");
+void root.offsetWidth;        // flush — guard is live
+root.classList.add(theme);
+void root.offsetWidth;        // flush — change seen while guarded
+requestAnimationFrame(() => root.classList.remove("no-transition"));
+```
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+#### 8. Accessible names from visible text
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+Twelve identical "Remove" buttons and twelve unnamed switches were a real WCAG 4.1.2 failure. `useId` links the switch to the heading it sits under, so the name is the *actual* visible text and can never drift:
 
-**Have fun building!** 🚀
+```tsx
+const headingId = useId();
+// <h2 id={headingId}>{name}</h2>
+// <Toggle labelledBy={headingId} />
+// <button aria-label={`Remove ${name}`}>Remove</button>
+```
+
+### Continued development
+
+- **Full ARIA radio group for the filters** — `role="radiogroup"` with roving `tabindex` and arrow-key navigation. I used `role="group"` instead, because adding `role="radio"` *without* arrow keys would have been a half-built pattern.
+- **A visually hidden empty state** — the design has no "no matches" message, so I skipped it. `sr-only` would add the announcement without moving a pixel.
+- **Automated testing** — `vitest` for the filter/toggle/remove logic and `vitest-axe` (or `jest-axe`) so accessibility regressions get caught in CI rather than by eye.
+- **Focus management** — after removing a card, move focus somewhere sensible instead of dropping it on `<body>`.
+- **Persist the full list**, not just the theme, so removals survive a reload.
+
+### Useful resources
+
+- [React: You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect) - The clearest explanation of why `setState` inside an effect is usually the wrong shape, and what to do instead.
+- [React: Passing Data Deeply with Context](https://react.dev/learn/passing-data-deeply-with-context) - Where the "throw if no provider" pattern comes from.
+- [React: `useId`](https://react.dev/reference/react/useId) - Stable, collision-free ids for labelling.
+- [MDN: `prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion) - The media query and why near-zero durations beat `0`.
+- [WAI-ARIA APG: Switch pattern](https://www.w3.org/WAI/ARIA/apg/patterns/switch/) - What `role="switch"` and `aria-checked` actually promise a screen-reader user.
+- [WAI-ARIA APG: Radio group pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/) - Why I stopped at `role="group"` rather than fake a radio group.
+- [Tailwind CSS: Dark mode](https://tailwindcss.com/docs/dark-mode) - The `@custom-variant` setup for Tailwind 4.
+- [web.dev: Learn Accessibility](https://web.dev/learn/accessibility/introduction) - Structured starting point if you want to go deeper than this project.
+
+### AI Collaboration
+
+**Tool:** [opencode](https://opencode.ai) (Claude) as a paired mentor.
+
+**How I used it:**
+
+- **Explaining concepts** — asking *why* rather than *how*. Context, derived state, `useMemo` dependencies, `verbatimModuleSyntax`, browser style batching.
+- **Review and auditing** — it caught a real logic bug I would have shipped: `Remove` was filtering by array *index* from the filtered list, so under the "Active" tab it deleted the wrong extension. It also produced the accessibility audit that found twelve unnamed switches.
+- **Diagnosing tool output** — turning raw `tsc` and `eslint` messages into "here is what this rule is actually telling you".
+- **Planning** — structure proposals (flat `components/`, `hooks/`, `types/`) and a prioritised fix order.
+
+**What worked:**
+
+- **One step, then verify.** The loop that produced working code was: take a single instruction → run `npx tsc -b && npx eslint .` → report the output back. Every checkpoint made the next instruction specific to *my* code.
+- **Reading the rule source.** When the Fast Refresh lint error wouldn't go away, reading `eslint-plugin-react-refresh`'s actual logic showed that `createContext` exports can't share a file with components — that's not something a guess would have got right.
+- **Verification over trust.** Nothing was accepted on assertion. The `light:light-gradient` class silently producing zero CSS was only found by grepping the production build output.
+
+**What didn't:**
+
+- Asking "just write it" early on. The versions where I got steps and wrote the code myself are the ones I can still explain weeks later.
+- Letting a fix land without a checkpoint — the `no-transition` guard looked correct and animated anyway, because the browser batches style writes. Symptom-based debugging beat reasoning about it.
+
+**Rule of thumb I'd keep:** treat AI output as a *hypothesis*. `tsc`, `eslint`, a production build, and the browser's accessibility pane are the judges.
+
+## Author
+
+- Frontend Mentor - [@Yahyaball](https://www.frontendmentor.io/profile/Yahyaball)
