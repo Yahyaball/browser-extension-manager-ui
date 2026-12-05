@@ -1,7 +1,7 @@
 import Logo from "./assets/images/logo.svg?react";
 import Moon from "./assets/images/icon-moon.svg?react";
 import { FilterTab } from "./components/button/FilterTab";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ExtensionCard } from "./components/extension/ExtensionCard";
 import { extensionData } from "./store/extensions";
 
@@ -15,6 +15,17 @@ const App = () => {
     setExtensions((prev) =>
       prev.map((e) => (e.name === name ? { ...e, isActive: !e.isActive } : e)),
     );
+  };
+
+  const visible = useMemo(() => {
+    if (filter === "all") return extensions;
+    return extensions.filter((e) =>
+      filter === "active" ? e.isActive : !e.isActive,
+    );
+  }, [extensions, filter]);
+
+  const handleRemove = (id: number) => {
+    setExtensions((prev) => prev.filter((_, i) => i !== id));
   };
 
   return (
@@ -58,15 +69,17 @@ const App = () => {
         </div>
       </header>
       <main className="flex flex-col gap-1.5">
-        {extensions.map((e, i) => {
+        {visible.map((e, i) => {
           return (
             <ExtensionCard
               logo={e.logo}
               name={e.name}
               description={e.description}
               isActive={e.isActive}
-              key={i}
+              key={e.name}
               onToggle={handleToggle}
+              onRemove={handleRemove}
+              idNum={i}
             />
           );
         })}

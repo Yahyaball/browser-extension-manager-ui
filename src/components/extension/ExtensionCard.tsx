@@ -2,12 +2,14 @@ import { Toggle } from "../toggle/Toggle";
 
 export type SvgComponent = React.ComponentType<React.SVGProps<SVGSVGElement>>;
 
-interface ExtensionCardProps extends React.SVGProps<SVGSVGElement> {
+interface ExtensionCardProps {
   logo: SvgComponent;
   name: string;
+  idNum: number;
   description: string;
   isActive: boolean;
   onToggle: (name: string) => void;
+  onRemove: (id: number) => void;
 }
 
 export const ExtensionCard = ({
@@ -16,6 +18,8 @@ export const ExtensionCard = ({
   description,
   isActive,
   onToggle,
+  onRemove,
+  idNum,
 }: ExtensionCardProps) => {
   return (
     <section className="p-2.5 flex flex-col bg-neutral-0 rounded-[1.25rem] ring-1 ring-inset ring-neutral-200 shadow-[0_2px_2px_0_#C2CEE133,0_1px_5px_1px_#C2CEE138] h-25 justify-between">
@@ -32,6 +36,7 @@ export const ExtensionCard = ({
         <button
           type="button"
           className="py-1 px-2 rounded-full ring-1 ring-inset ring-neutral-300 text-neutral-900 cursor-pointer"
+          onClick={() => onRemove(idNum)}
         >
           Remove
         </button>
