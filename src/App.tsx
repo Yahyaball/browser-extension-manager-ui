@@ -55,12 +55,16 @@ const App = () => {
             />
             <button
               type="button"
-              aria-label="Toggle color theme"
+              aria-label="Toggle dark theme"
               aria-pressed={theme === "dark"}
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               className="size-6.25 bg-neutral-100 rounded-xl flex items-center justify-center cursor-pointer hover:bg-neutral-300 focus-visible:shadow-[0_0_0_2px_var(--color-neutral-0),0_0_0_4px_var(--color-red-400)] outline-0 dark:bg-neutral-700 dark:hover:bg-neutral-600 transition-colors dark:focus-visible:shadow-[0_0_0_2px_var(--color-neutral-800),0_0_0_4px_var(--color-red-400)]"
             >
-              {theme === "light" ? <Moon /> : <Sun />}
+              {theme === "light" ? (
+                <Moon aria-hidden="true" />
+              ) : (
+                <Sun aria-hidden="true" />
+              )}
             </button>
           </nav>
           <div className="flex flex-col gap-3 text-center items-center md:flex-row md:justify-between">
