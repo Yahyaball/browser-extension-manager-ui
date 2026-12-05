@@ -2,11 +2,20 @@ import Logo from "./assets/images/logo.svg?react";
 import Moon from "./assets/images/icon-moon.svg?react";
 import { FilterTab } from "./components/button/FilterTab";
 import { useState } from "react";
+import { ExtensionCard } from "./components/extension/ExtensionCard";
+import { extensionData } from "./store/extensions";
 
 type FilterTypes = "all" | "active" | "inactive";
 
 const App = () => {
   const [filter, setFilter] = useState<FilterTypes>("all");
+  const [extensions, setExtensions] = useState(extensionData);
+
+  const handleToggle = (name: string) => {
+    setExtensions((prev) =>
+      prev.map((e) => (e.name === name ? { ...e, isActive: !e.isActive } : e)),
+    );
+  };
 
   return (
     <div className="flex flex-col gap-5 pt-2.5 pb-8 px-2">
@@ -48,6 +57,20 @@ const App = () => {
           </div>
         </div>
       </header>
+      <main className="flex flex-col gap-1.5">
+        {extensions.map((e, i) => {
+          return (
+            <ExtensionCard
+              logo={e.logo}
+              name={e.name}
+              description={e.description}
+              isActive={e.isActive}
+              key={i}
+              onToggle={handleToggle}
+            />
+          );
+        })}
+      </main>
     </div>
   );
 };
