@@ -1,4 +1,4 @@
-export type SvgComponent = React.ComponentType<React.SVGProps<SVGSVGElement>>;
+import type { SvgComponent } from "../types";
 import DevLens from "../assets/images/logo-devlens.svg?react";
 import StyleSpy from "../assets/images/logo-style-spy.svg?react";
 import SpeedBoost from "../assets/images/logo-speed-boost.svg?react";
@@ -12,7 +12,8 @@ import LinkChecker from "../assets/images/logo-link-checker.svg?react";
 import DomSnapshot from "../assets/images/logo-dom-snapshot.svg?react";
 import ConsolePlus from "../assets/images/logo-console-plus.svg?react";
 
-interface ExtensionCardProps extends React.SVGProps<SVGSVGElement> {
+interface ExtensionCardProps {
+  id: number;
   logo: SvgComponent;
   name: string;
   description: string;
@@ -21,6 +22,7 @@ interface ExtensionCardProps extends React.SVGProps<SVGSVGElement> {
 
 export const extensionData: ExtensionCardProps[] = [
   {
+    id: 1,
     logo: DevLens,
     name: "DevLens",
     description:
@@ -28,18 +30,21 @@ export const extensionData: ExtensionCardProps[] = [
     isActive: true,
   },
   {
+    id: 2,
     logo: StyleSpy,
     name: "StyleSpy",
     description: "Instantly analyze and copy CSS from any webpage element.",
     isActive: true,
   },
   {
+    id: 3,
     logo: SpeedBoost,
     name: "SpeedBoost",
     description: "Optimizes browser resource usage to accelerate page loading.",
     isActive: false,
   },
   {
+    id: 4,
     logo: JSONWizard,
     name: "JSONWizard",
     description:
@@ -47,12 +52,14 @@ export const extensionData: ExtensionCardProps[] = [
     isActive: true,
   },
   {
+    id: 5,
     logo: TabMasterPro,
     name: "TabMaster Pro",
     description: "Organizes browser tabs into groups and sessions.",
     isActive: true,
   },
   {
+    id: 6,
     logo: ViewportBuddy,
     name: "ViewportBuddy",
     description:
@@ -60,6 +67,7 @@ export const extensionData: ExtensionCardProps[] = [
     isActive: false,
   },
   {
+    id: 7,
     logo: MarkupNotes,
     name: "Markup Notes",
     description:
@@ -67,6 +75,7 @@ export const extensionData: ExtensionCardProps[] = [
     isActive: true,
   },
   {
+    id: 8,
     logo: GridGuides,
     name: "GridGuides",
     description:
@@ -74,24 +83,28 @@ export const extensionData: ExtensionCardProps[] = [
     isActive: false,
   },
   {
+    id: 9,
     logo: PalettePicker,
     name: "Palette Picker",
     description: "Instantly extracts color palettes from any webpage.",
     isActive: true,
   },
   {
+    id: 10,
     logo: LinkChecker,
     name: "LinkChecker",
     description: "Scans and highlights broken links on any page.",
     isActive: true,
   },
   {
+    id: 11,
     logo: DomSnapshot,
     name: "DOM Snapshot",
     description: "Capture and export DOM structures quickly.",
     isActive: false,
   },
   {
+    id: 12,
     logo: ConsolePlus,
     name: "ConsolePlus",
     description:
