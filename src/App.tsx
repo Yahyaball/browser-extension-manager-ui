@@ -1,9 +1,11 @@
 import Logo from "./assets/images/logo.svg?react";
 import Moon from "./assets/images/icon-moon.svg?react";
+import Sun from "./assets/images/icon-sun.svg?react";
 import { FilterTab } from "./components/button/FilterTab";
 import { useMemo, useState } from "react";
 import { ExtensionCard } from "./components/extension/ExtensionCard";
 import { extensionData } from "./store/extensions";
+import { useThemeSwitcher } from "./context/ThemeContext";
 
 type FilterTypes = "all" | "active" | "inactive";
 
@@ -28,40 +30,45 @@ const App = () => {
     setExtensions((prev) => prev.filter((_, i) => i !== id));
   };
 
+  const { theme, setTheme } = useThemeSwitcher();
+
   return (
-    <div className="flex flex-col gap-5 pt-2.5 pb-8 px-2">
+    <div className="flex flex-col gap-5 pt-2.5 pb-8 px-2 light:light-gradient bg-fixed dark:dark-gradient">
       <header className="flex flex-col gap-5">
-        <nav className="flex items-center py-1 px-1.5 rounded-[0.625rem] justify-between bg-neutral-0 ring-1 ring-inset ring-neutral-200 shadow-[0_2px_3px_0_#D9E5F4]">
-          <Logo aria-label="Extensions" />
+        <nav className="flex items-center py-1 px-1.5 rounded-[0.625rem] justify-between bg-neutral-0 ring-1 ring-inset ring-neutral-200 shadow-[0_2px_3px_0_#D9E5F4] dark:bg-neutral-800 dark:ring-transparent dark:shadow-transparent">
+          <Logo
+            aria-label="Extensions"
+            className="dark:[--logo-color:var(--color-red-400)] dark:[--text-logo-color:#ffffff]"
+          />
           <button
             type="button"
             aria-label="Toggle dark mode"
-            className="size-6.25 bg-neutral-100 rounded-xl flex items-center justify-center cursor-pointer"
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            className="size-6.25 bg-neutral-100 rounded-xl flex items-center justify-center cursor-pointer hover:bg-neutral-300 focus-visible:shadow-[0_0_0_2px_var(--color-neutral-0),0_0_0_4px_var(--color-red-400)] outline-0 dark:bg-neutral-700 dark:hover:bg-neutral-600 transition-colors dark:focus-visible:shadow-[0_0_0_2px_var(--color-neutral-800),0_0_0_4px_var(--color-red-400)]"
           >
-            <Moon />
+            {theme === "light" ? <Moon /> : <Sun />}
           </button>
         </nav>
         <div className="flex flex-col gap-3 text-center items-center">
-          <h1 className="preset-1">Extensions List</h1>
+          <h1 className="preset-1 text-neutral-900 dark:text-neutral-0">
+            Extensions List
+          </h1>
           <div className="flex gap-1.5">
             <FilterTab<FilterTypes>
               active={filter === "all"}
               text="All"
-              mode="light"
               filterValue="all"
               onSelectFilter={setFilter}
             />
             <FilterTab<FilterTypes>
               active={filter === "active"}
               text="Active"
-              mode="light"
               filterValue="active"
               onSelectFilter={setFilter}
             />
             <FilterTab<FilterTypes>
               active={filter === "inactive"}
               text="Inactive"
-              mode="light"
               filterValue="inactive"
               onSelectFilter={setFilter}
             />

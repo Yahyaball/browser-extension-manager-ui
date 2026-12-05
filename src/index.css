@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @font-face {
   font-family: Noto Sans;
   src: url("./assets/fonts/NotoSans-VariableFont_wdth,wght.woff2");
@@ -62,4 +64,9 @@
 
 @utility preset-6 {
   @apply font-noto-sans font-medium leading-[140%] tracking-[-0.03125rem];
+}
+
+.no-transition,
+.no-transition * {
+  transition: none;
 }
