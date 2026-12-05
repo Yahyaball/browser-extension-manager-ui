@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { ExtensionCard } from "./components/extension/ExtensionCard";
 import { extensionData } from "./store/extensions";
 import { useThemeSwitcher } from "./context/ThemeContext";
+import { useAutoAnimate } from "@formkit/auto-animate/react";
 
 type FilterTypes = "all" | "active" | "inactive";
 
@@ -31,6 +32,8 @@ const App = () => {
   };
 
   const { theme, setTheme } = useThemeSwitcher();
+
+  const [animationExtension] = useAutoAnimate();
 
   return (
     <div className="flex flex-col gap-5 pt-2.5 pb-8 px-2 light:light-gradient bg-fixed dark:dark-gradient">
@@ -75,7 +78,7 @@ const App = () => {
           </div>
         </div>
       </header>
-      <main className="flex flex-col gap-1.5">
+      <main ref={animationExtension} className="flex flex-col gap-1.5">
         {visible.map((e, i) => {
           return (
             <ExtensionCard

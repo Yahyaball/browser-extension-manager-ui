@@ -22,7 +22,7 @@ export const ExtensionCard = ({
   idNum,
 }: ExtensionCardProps) => {
   return (
-    <section className="p-2.5 flex flex-col bg-neutral-0 rounded-[1.25rem] ring-1 ring-inset ring-neutral-200 shadow-[0_2px_2px_0_#C2CEE133,0_1px_5px_1px_#C2CEE138] h-25 justify-between dark:bg-neutral-800 dark:ring-neutral-600 dark:shadow-transparent">
+    <section className="p-2.5 flex flex-col bg-neutral-0 rounded-[1.25rem] ring-1 ring-inset ring-neutral-200 shadow-[0_2px_2px_0_#C2CEE133,0_1px_5px_1px_#C2CEE138] min-h-25 justify-between dark:bg-neutral-800 dark:ring-neutral-600 dark:shadow-transparent">
       <div className="flex gap-2 items-start">
         <div className="size-7.5">
           <Logo />
